@@ -1,0 +1,42 @@
+name: "Tree Painter"
+version: "0.5.0"
+slug: tree_painter
+description: "Paint on a spiral-wrapped LED Christmas tree and stream it to WLED (DDP or sACN)"
+url: "https://example.invalid/tree-painter"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:pine-tree
+panel_title: "Tree Painter"
+# Direct access, needed for a dashboard (iframe) card on a tablet:
+# http://<ha-host>:8099/
+ports:
+  8099/tcp: 8099
+ports_description:
+  8099/tcp: "Tree Painter web page (dashboard card, tablets)"
+options:
+  wled_host: "192.168.1.50"
+  protocol: "ddp"
+  pixel_count: 350
+  turns: 12
+  tree_height_m: 2.0
+  fps: 30
+  brightness: 255
+  sacn_start_universe: 1
+  idle_release_minutes: 0
+schema:
+  wled_host: str
+  protocol: list(ddp|sacn)
+  pixel_count: int(1,2000)
+  turns: float(0.5,200)
+  tree_height_m: float(0.1,20)
+  fps: int(5,60)
+  brightness: int(1,255)
+  sacn_start_universe: int(1,63999)
+  idle_release_minutes: int(0,1440)
