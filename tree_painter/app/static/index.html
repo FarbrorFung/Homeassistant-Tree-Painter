@@ -10,9 +10,9 @@
     --accent: #5fd08f; --accent-ink: #06210f;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html { height: 100%; overflow: hidden; overscroll-behavior: none; }
   body {
-    margin: 0; height: 100dvh; display: flex; flex-direction: column; overscroll-behavior: none;
+    position: fixed; inset: 0; margin: 0; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none;
     background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   }
@@ -320,6 +320,12 @@ function onMsg(m) {
     case 'leave': delete cursors[m.id]; break;
   }
 }
+
+// Painting must never pan, zoom or select. touch-action alone is not honoured everywhere
+// (some tablet browsers ignore it inside iframes), so cancel the touch events as well.
+for (const ev of ['touchstart', 'touchmove', 'touchend']) wrap.addEventListener(ev, e => e.preventDefault(), {passive: false});
+wrap.addEventListener('contextmenu', e => e.preventDefault());
+for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, e => e.preventDefault());
 
 // keep the canvas at the grid's aspect ratio, as large as the stage allows
 function fit() {

@@ -1,5 +1,5 @@
 name: "Tree Painter"
-version: "0.5.0"
+version: "0.5.1"
 slug: tree_painter
 description: "Paint on a spiral-wrapped LED Christmas tree and stream it to WLED (DDP or sACN)"
 url: "https://example.invalid/tree-painter"

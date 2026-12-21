@@ -9,8 +9,10 @@ Paint on a spiral LED tree from any browser. Everyone who opens the page paints 
 
 ## Full-page dashboard card (tablet)
 
-1. Settings, Dashboards, Add dashboard (or use an existing one). Open it, then the pencil, then the three dots, Raw configuration editor.
-2. Use a panel view with one Webpage (iframe) card:
+1. Open the dashboard, pencil, three dots, Raw configuration editor.
+2. Use a panel view with one Webpage (iframe) card.
+
+**Away from home, or whenever Home Assistant is on https**, use the add-on's ingress address. It is on the same address as Home Assistant, so the browser accepts it. Open Tree Painter from the sidebar once, copy the path from the address bar (it looks like `/api/hassio_ingress/<long-token>/`), and use that:
 
 ```yaml
 views:
@@ -20,17 +22,19 @@ views:
     panel: true
     cards:
       - type: iframe
-        url: http://homeassistant.local:8099/
+        url: /api/hassio_ingress/<long-token>/
         aspect_ratio: 100%
 ```
+
+**At home on plain http**, the direct address also works: `url: http://homeassistant.local:8099/`.
 
 In a panel view the card should fill the whole screen. If it comes out short, raise `aspect_ratio` (for example `150%`).
 
 Notes:
 
-- Use the add-on's direct address on port 8099. The sidebar (ingress) address does not work inside an iframe card.
-- If you open Home Assistant over **https** (Nabu Casa, a reverse proxy), the browser refuses to embed an http page. Either open Home Assistant over plain http on the home network, or put Tree Painter behind the same https proxy.
-- For a tablet kiosk, hide the Home Assistant header and sidebar with the Kiosk Mode integration from HACS, or open `http://<ip>:8099/` directly and add it to the home screen.
+- Ingress sessions expire after a while. If the card ever goes blank or shows an error after the tablet has slept, open Tree Painter from the sidebar once and reload the dashboard.
+- The direct address on port 8099 is not refused by the browser only when Home Assistant itself is on http. On https the browser blocks it.
+- For a tablet kiosk, hide the Home Assistant header and sidebar with the Kiosk Mode integration from HACS, or open the page directly and add it to the home screen.
 
 ## Options
 
